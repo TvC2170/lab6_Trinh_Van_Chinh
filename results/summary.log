@@ -1,6 +1,7 @@
 {
   "apiRequests": 5,
   "assertions": 12,
+  "assertionsPassed": 12,
   "assertionsFailed": 0,
   "zapAlertInstances": 34,
   "zapSeverity": {

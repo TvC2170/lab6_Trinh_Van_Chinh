@@ -13,16 +13,16 @@ a90054572227: Waiting
 4f4fb700ef54: Waiting
 4d70bf08597b: Verifying Checksum
 4d70bf08597b: Download complete
-48c7a3aa33f8: Verifying Checksum
-48c7a3aa33f8: Download complete
 a90054572227: Verifying Checksum
 a90054572227: Download complete
+48c7a3aa33f8: Verifying Checksum
+48c7a3aa33f8: Download complete
 71cb89d1756d: Verifying Checksum
 71cb89d1756d: Download complete
-9e3b37b567ba: Verifying Checksum
-9e3b37b567ba: Download complete
 4f4fb700ef54: Verifying Checksum
 4f4fb700ef54: Download complete
+9e3b37b567ba: Verifying Checksum
+9e3b37b567ba: Download complete
 289e4f4e5f22: Verifying Checksum
 289e4f4e5f22: Download complete
 48c7a3aa33f8: Pull complete
@@ -34,107 +34,107 @@ a90054572227: Pull complete
 4f4fb700ef54: Pull complete
 Digest: sha256:8bb84373f00346f9a579adb7ccb2999f8cd050ab7167fa9ae08a16069de03c84
 Status: Downloaded newer image for sonarsource/sonar-scanner-cli:latest
-01:29:31.933 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
-01:29:31.935 INFO  Project root configuration file: /usr/src/sonar-project.properties
-01:29:31.945 INFO  SonarScanner CLI 8.5.0.16571
-01:29:31.948 INFO  Linux 7.0.0-1018-aws amd64
-01:29:32.612 INFO  Communicating with SonarQube Server 9.9.8.100196
-01:29:33.258 INFO  Load global settings
-01:29:33.327 INFO  Load global settings (done) | time=70ms
-01:29:33.329 INFO  Server id: 147B411E-AaIqEc93vbeTy8nPkcNs
-01:29:33.333 INFO  User cache: /opt/sonar-scanner/.sonar/cache
-01:29:33.337 INFO  Load/download plugins
-01:29:33.337 INFO  Load plugins index
-01:29:33.391 INFO  Load plugins index (done) | time=54ms
-01:29:34.136 INFO  Load/download plugins (done) | time=799ms
-01:29:34.437 INFO  Process project properties
-01:29:34.444 INFO  Process project properties (done) | time=7ms
-01:29:34.446 INFO  Execute project builders
-01:29:34.447 INFO  Execute project builders (done) | time=1ms
-01:29:34.450 INFO  Project key: devops-lab6
-01:29:34.451 INFO  Base dir: /usr/src
-01:29:34.451 INFO  Working dir: /tmp/.scannerwork
-01:29:34.456 INFO  Load project settings for component key: 'devops-lab6'
-01:29:34.550 INFO  Load quality profiles
-01:29:34.619 INFO  Load quality profiles (done) | time=69ms
-01:29:34.641 INFO  Load active rules
-01:29:36.262 INFO  Load active rules (done) | time=1621ms
-01:29:36.269 INFO  Load analysis cache
-01:29:36.276 INFO  Load analysis cache (404) | time=7ms
-01:29:36.320 INFO  Load project repositories
-01:29:36.325 INFO  Load project repositories (done) | time=5ms
-01:29:36.346 INFO  Indexing files...
-01:29:36.346 INFO  Project configuration:
-01:29:36.346 INFO    Excluded sources: node_modules/**, results/**, screenshots/**, scripts/**
-01:29:36.444 INFO  2 files indexed
-01:29:36.445 INFO  0 files ignored because of inclusion/exclusion patterns
-01:29:36.445 INFO  0 files ignored because of scm ignore settings
-01:29:36.446 INFO  Quality profile for js: Sonar way
-01:29:36.446 INFO  ------------- Run sensors on module DevOps Lab 6 - Student API
-01:29:36.513 INFO  Load metrics repository
-01:29:36.547 INFO  Load metrics repository (done) | time=34ms
-01:29:37.303 INFO  Sensor JaCoCo XML Report Importer [jacoco]
-01:29:37.304 INFO  'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
-01:29:37.305 INFO  No report imported, no coverage information will be imported by JaCoCo XML Report Importer
-01:29:37.305 INFO  Sensor JaCoCo XML Report Importer [jacoco] (done) | time=2ms
-01:29:37.305 INFO  Sensor JavaScript analysis [javascript]
-01:29:39.427 WARN  Node.js version 22 is not recommended, you might experience issues. Please use a recommended version of Node.js [16, 18]
-01:29:39.438 INFO  2 source files to be analyzed
-01:29:40.079 INFO  2/2 source files have been analyzed
-01:29:40.080 INFO  Hit the cache for 0 out of 2
-01:29:40.081 INFO  Miss the cache for 2 out of 2: ANALYSIS_MODE_INELIGIBLE [2/2]
-01:29:40.081 INFO  Sensor JavaScript analysis [javascript] (done) | time=2776ms
-01:29:40.081 INFO  Sensor TypeScript analysis [javascript]
-01:29:40.081 INFO  No input files found for analysis
-01:29:40.082 INFO  Hit the cache for 0 out of 0
-01:29:40.082 INFO  Miss the cache for 0 out of 0
-01:29:40.082 INFO  Sensor TypeScript analysis [javascript] (done) | time=1ms
-01:29:40.082 INFO  Sensor CSS Rules [javascript]
-01:29:40.082 INFO  No CSS, PHP, HTML or VueJS files are found in the project. CSS analysis is skipped.
-01:29:40.083 INFO  Sensor CSS Rules [javascript] (done) | time=1ms
-01:29:40.084 INFO  Sensor C# Project Type Information [csharp]
-01:29:40.085 INFO  Sensor C# Project Type Information [csharp] (done) | time=0ms
-01:29:40.085 INFO  Sensor C# Analysis Log [csharp]
-01:29:40.094 INFO  Sensor C# Analysis Log [csharp] (done) | time=8ms
-01:29:40.094 INFO  Sensor C# Properties [csharp]
-01:29:40.094 INFO  Sensor C# Properties [csharp] (done) | time=0ms
-01:29:40.094 INFO  Sensor HTML [web]
-01:29:40.096 INFO  Sensor HTML [web] (done) | time=2ms
-01:29:40.096 INFO  Sensor TextAndSecretsSensor [text]
-01:29:40.103 INFO  2 source files to be analyzed
-01:29:40.112 INFO  2/2 source files have been analyzed
-01:29:40.112 INFO  Sensor TextAndSecretsSensor [text] (done) | time=16ms
-01:29:40.112 INFO  Sensor VB.NET Project Type Information [vbnet]
-01:29:40.113 INFO  Sensor VB.NET Project Type Information [vbnet] (done) | time=1ms
-01:29:40.113 INFO  Sensor VB.NET Analysis Log [vbnet]
-01:29:40.122 INFO  Sensor VB.NET Analysis Log [vbnet] (done) | time=9ms
-01:29:40.122 INFO  Sensor VB.NET Properties [vbnet]
-01:29:40.122 INFO  Sensor VB.NET Properties [vbnet] (done) | time=0ms
-01:29:40.122 INFO  Sensor IaC Docker Sensor [iac]
-01:29:40.124 INFO  0 source files to be analyzed
-01:29:40.161 INFO  0/0 source files have been analyzed
-01:29:40.161 INFO  Sensor IaC Docker Sensor [iac] (done) | time=39ms
-01:29:40.164 INFO  ------------- Run sensors on project
-01:29:40.204 INFO  Sensor Analysis Warnings import [csharp]
-01:29:40.205 INFO  Sensor Analysis Warnings import [csharp] (done) | time=1ms
-01:29:40.205 INFO  Sensor Zero Coverage Sensor
-01:29:40.211 INFO  Sensor Zero Coverage Sensor (done) | time=5ms
-01:29:40.214 INFO  SCM Publisher SCM provider for this project is: git
-01:29:40.215 INFO  SCM Publisher 2 source files to be analyzed
-01:29:40.218 WARN  Shallow clone detected, no blame information will be provided. You can convert to non-shallow with 'git fetch --unshallow'.
-01:29:40.220 INFO  SCM Publisher 0/2 source files have been analyzed (done) | time=3ms
-01:29:40.220 WARN  Missing blame information for the following files:
-01:29:40.220 WARN    * server.test.js
-01:29:40.221 WARN    * server.js
-01:29:40.221 WARN  This may lead to missing/broken features in SonarQube
-01:29:40.224 INFO  CPD Executor Calculating CPD for 1 file
-01:29:40.229 INFO  CPD Executor CPD calculation finished (done) | time=5ms
-01:29:40.283 INFO  Analysis report generated in 52ms, dir size=136.8 kB
-01:29:40.292 INFO  Analysis report compressed in 9ms, zip size=25.2 kB
-01:29:40.476 INFO  Analysis report uploaded in 184ms
-01:29:40.479 INFO  ANALYSIS SUCCESSFUL, you can find the results at: http://127.0.0.1:9000/dashboard?id=devops-lab6
-01:29:40.479 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
-01:29:40.479 INFO  More about the report processing at http://127.0.0.1:9000/api/ce/task?id=AaIqEm1wvbeTy8nPkmHF
-01:29:40.794 INFO  Analysis total time: 6.583 s
-01:29:40.796 INFO  EXECUTION SUCCESS
-01:29:40.797 INFO  Total time: 8.865s
+01:35:37.164 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+01:35:37.166 INFO  Project root configuration file: /usr/src/sonar-project.properties
+01:35:37.176 INFO  SonarScanner CLI 8.5.0.16571
+01:35:37.180 INFO  Linux 7.0.0-1018-aws amd64
+01:35:37.834 INFO  Communicating with SonarQube Server 9.9.8.100196
+01:35:38.428 INFO  Load global settings
+01:35:38.494 INFO  Load global settings (done) | time=67ms
+01:35:38.495 INFO  Server id: 147B411E-AaIqF2HkmSNeiZKmW7WR
+01:35:38.500 INFO  User cache: /opt/sonar-scanner/.sonar/cache
+01:35:38.504 INFO  Load/download plugins
+01:35:38.504 INFO  Load plugins index
+01:35:38.547 INFO  Load plugins index (done) | time=43ms
+01:35:39.265 INFO  Load/download plugins (done) | time=761ms
+01:35:39.628 INFO  Process project properties
+01:35:39.638 INFO  Process project properties (done) | time=10ms
+01:35:39.642 INFO  Execute project builders
+01:35:39.643 INFO  Execute project builders (done) | time=1ms
+01:35:39.646 INFO  Project key: devops-lab6
+01:35:39.646 INFO  Base dir: /usr/src
+01:35:39.646 INFO  Working dir: /tmp/.scannerwork
+01:35:39.650 INFO  Load project settings for component key: 'devops-lab6'
+01:35:39.735 INFO  Load quality profiles
+01:35:39.828 INFO  Load quality profiles (done) | time=94ms
+01:35:39.840 INFO  Load active rules
+01:35:41.487 INFO  Load active rules (done) | time=1647ms
+01:35:41.494 INFO  Load analysis cache
+01:35:41.502 INFO  Load analysis cache (404) | time=8ms
+01:35:41.542 INFO  Load project repositories
+01:35:41.548 INFO  Load project repositories (done) | time=6ms
+01:35:41.575 INFO  Indexing files...
+01:35:41.576 INFO  Project configuration:
+01:35:41.576 INFO    Excluded sources: node_modules/**, results/**, screenshots/**, scripts/**
+01:35:41.667 INFO  2 files indexed
+01:35:41.668 INFO  0 files ignored because of inclusion/exclusion patterns
+01:35:41.668 INFO  0 files ignored because of scm ignore settings
+01:35:41.669 INFO  Quality profile for js: Sonar way
+01:35:41.669 INFO  ------------- Run sensors on module DevOps Lab 6 - Student API
+01:35:41.729 INFO  Load metrics repository
+01:35:41.762 INFO  Load metrics repository (done) | time=33ms
+01:35:42.650 INFO  Sensor JaCoCo XML Report Importer [jacoco]
+01:35:42.651 INFO  'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+01:35:42.652 INFO  No report imported, no coverage information will be imported by JaCoCo XML Report Importer
+01:35:42.652 INFO  Sensor JaCoCo XML Report Importer [jacoco] (done) | time=2ms
+01:35:42.652 INFO  Sensor JavaScript analysis [javascript]
+01:35:44.865 WARN  Node.js version 22 is not recommended, you might experience issues. Please use a recommended version of Node.js [16, 18]
+01:35:44.875 INFO  2 source files to be analyzed
+01:35:45.532 INFO  2/2 source files have been analyzed
+01:35:45.532 INFO  Hit the cache for 0 out of 2
+01:35:45.533 INFO  Miss the cache for 2 out of 2: ANALYSIS_MODE_INELIGIBLE [2/2]
+01:35:45.533 INFO  Sensor JavaScript analysis [javascript] (done) | time=2881ms
+01:35:45.533 INFO  Sensor TypeScript analysis [javascript]
+01:35:45.534 INFO  No input files found for analysis
+01:35:45.534 INFO  Hit the cache for 0 out of 0
+01:35:45.534 INFO  Miss the cache for 0 out of 0
+01:35:45.534 INFO  Sensor TypeScript analysis [javascript] (done) | time=1ms
+01:35:45.534 INFO  Sensor CSS Rules [javascript]
+01:35:45.534 INFO  No CSS, PHP, HTML or VueJS files are found in the project. CSS analysis is skipped.
+01:35:45.534 INFO  Sensor CSS Rules [javascript] (done) | time=0ms
+01:35:45.534 INFO  Sensor C# Project Type Information [csharp]
+01:35:45.535 INFO  Sensor C# Project Type Information [csharp] (done) | time=1ms
+01:35:45.535 INFO  Sensor C# Analysis Log [csharp]
+01:35:45.540 INFO  Sensor C# Analysis Log [csharp] (done) | time=5ms
+01:35:45.541 INFO  Sensor C# Properties [csharp]
+01:35:45.541 INFO  Sensor C# Properties [csharp] (done) | time=0ms
+01:35:45.541 INFO  Sensor HTML [web]
+01:35:45.542 INFO  Sensor HTML [web] (done) | time=1ms
+01:35:45.542 INFO  Sensor TextAndSecretsSensor [text]
+01:35:45.547 INFO  2 source files to be analyzed
+01:35:45.554 INFO  2/2 source files have been analyzed
+01:35:45.554 INFO  Sensor TextAndSecretsSensor [text] (done) | time=12ms
+01:35:45.554 INFO  Sensor VB.NET Project Type Information [vbnet]
+01:35:45.555 INFO  Sensor VB.NET Project Type Information [vbnet] (done) | time=1ms
+01:35:45.555 INFO  Sensor VB.NET Analysis Log [vbnet]
+01:35:45.562 INFO  Sensor VB.NET Analysis Log [vbnet] (done) | time=7ms
+01:35:45.562 INFO  Sensor VB.NET Properties [vbnet]
+01:35:45.562 INFO  Sensor VB.NET Properties [vbnet] (done) | time=0ms
+01:35:45.562 INFO  Sensor IaC Docker Sensor [iac]
+01:35:45.563 INFO  0 source files to be analyzed
+01:35:45.587 INFO  0/0 source files have been analyzed
+01:35:45.588 INFO  Sensor IaC Docker Sensor [iac] (done) | time=26ms
+01:35:45.589 INFO  ------------- Run sensors on project
+01:35:45.622 INFO  Sensor Analysis Warnings import [csharp]
+01:35:45.623 INFO  Sensor Analysis Warnings import [csharp] (done) | time=1ms
+01:35:45.623 INFO  Sensor Zero Coverage Sensor
+01:35:45.628 INFO  Sensor Zero Coverage Sensor (done) | time=5ms
+01:35:45.630 INFO  SCM Publisher SCM provider for this project is: git
+01:35:45.630 INFO  SCM Publisher 2 source files to be analyzed
+01:35:45.632 WARN  Shallow clone detected, no blame information will be provided. You can convert to non-shallow with 'git fetch --unshallow'.
+01:35:45.634 INFO  SCM Publisher 0/2 source files have been analyzed (done) | time=2ms
+01:35:45.634 WARN  Missing blame information for the following files:
+01:35:45.634 WARN    * server.test.js
+01:35:45.634 WARN    * server.js
+01:35:45.634 WARN  This may lead to missing/broken features in SonarQube
+01:35:45.636 INFO  CPD Executor Calculating CPD for 1 file
+01:35:45.642 INFO  CPD Executor CPD calculation finished (done) | time=5ms
+01:35:45.681 INFO  Analysis report generated in 37ms, dir size=136.8 kB
+01:35:45.687 INFO  Analysis report compressed in 6ms, zip size=25.3 kB
+01:35:45.900 INFO  Analysis report uploaded in 213ms
+01:35:45.901 INFO  ANALYSIS SUCCESSFUL, you can find the results at: http://127.0.0.1:9000/dashboard?id=devops-lab6
+01:35:45.901 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+01:35:45.901 INFO  More about the report processing at http://127.0.0.1:9000/api/ce/task?id=AaIqGADNmSNeiZKmXFPq
+01:35:46.359 INFO  Analysis total time: 7.002 s
+01:35:46.360 INFO  EXECUTION SUCCESS
+01:35:46.361 INFO  Total time: 9.198s
