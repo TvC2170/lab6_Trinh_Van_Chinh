@@ -1,0 +1,23 @@
+{
+  "name": "lab6-devops-testing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DevOps Lab 6 sample Student API with Newman, OWASP ZAP and SonarQube",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "test:api": "newman run Student-API-Tests.json --reporters cli,json --reporter-json-export results/newman-report.json"
+  },
+  "dependencies": {
+    "cors": "2.8.5",
+    "express": "4.21.2"
+  },
+  "devDependencies": {
+    "newman": "6.2.1",
+    "playwright": "1.56.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

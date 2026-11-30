@@ -1,0 +1,94 @@
+{
+  "info": {
+    "_postman_id": "73b566d2-a61b-46fd-9a0f-6d1c4aa8c006",
+    "name": "Student API Tests",
+    "description": "Lab 6 functional API suite: five requests and twelve assertions.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET All Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/students"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+          "const body = pm.response.json();",
+          "pm.test('Response has success field', () => pm.expect(body.success).to.be.true);",
+          "pm.test('Data is an array', () => pm.expect(body.data).to.be.an('array'));",
+          "pm.test('Has at least 3 students', () => pm.expect(body.data.length).to.be.at.least(3));",
+          "pm.test('Response time < 200ms', () => pm.expect(pm.response.responseTime).to.be.below(200));"
+        ] }
+      }]
+    },
+    {
+      "name": "GET Student by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/students/SV001"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+          "const body = pm.response.json();",
+          "pm.test('Returns correct student', () => pm.expect(body.data.name).to.equal('Nguyen Van A'));"
+        ] }
+      }]
+    },
+    {
+      "name": "POST Create Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"id\": \"SV004\",\n  \"name\": \"Pham Thi D\",\n  \"age\": 22,\n  \"grade\": \"K19\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{base_url}}/api/students"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test('Status code is 201', () => pm.response.to.have.status(201));",
+          "const body = pm.response.json();",
+          "pm.test('Returns created student', () => pm.expect(body.data.name).to.equal('Pham Thi D'));"
+        ] }
+      }]
+    },
+    {
+      "name": "GET Student Not Found (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/students/SV999"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test('Status code is 404', () => pm.response.to.have.status(404));",
+          "const body = pm.response.json();",
+          "pm.test('Returns error response', () => pm.expect(body.success).to.be.false);"
+        ] }
+      }]
+    },
+    {
+      "name": "POST Missing Fields (Validation)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{base_url}}/api/students"
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test('Status code is 400', () => pm.response.to.have.status(400));"
+        ] }
+      }]
+    }
+  ],
+  "variable": [{ "key": "base_url", "value": "http://127.0.0.1:3000", "type": "string" }]
+}

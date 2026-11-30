@@ -1,0 +1,111 @@
+name: Lab 6 DevOps Testing
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "results/**"
+      - "screenshots/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lab6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies and browser
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y scrot xterm xvfb jq
+          mkdir -p results screenshots
+          printf 'Run: %s\nCommit: %s\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "$GITHUB_SHA" > results/RUN-INFO.txt
+
+      - name: Start SonarQube and create temporary token
+        env:
+          SONAR_HOST_URL: http://127.0.0.1:9000
+        run: |
+          docker run -d --name lab6-sonarqube -p 9000:9000 \
+            -e SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true sonarqube:lts-community
+          for attempt in $(seq 1 90); do
+            status=$(curl --silent "$SONAR_HOST_URL/api/system/status" | jq -r '.status // empty' || true)
+            if [ "$status" = UP ]; then break; fi
+            sleep 5
+          done
+          test "$(curl --fail --silent "$SONAR_HOST_URL/api/system/status" | jq -r .status)" = UP
+          sonar_password=$(openssl rand -hex 16)
+          curl --fail --silent --show-error -u admin:admin -X POST \
+            "$SONAR_HOST_URL/api/users/change_password" \
+            --data-urlencode 'login=admin' --data-urlencode 'previousPassword=admin' \
+            --data-urlencode "password=$sonar_password" >/dev/null
+          sonar_token=$(curl --fail --silent --show-error -u "admin:$sonar_password" -X POST \
+            "$SONAR_HOST_URL/api/user_tokens/generate" \
+            --data-urlencode "name=lab6-ci-$GITHUB_RUN_ID" | jq -r .token)
+          test -n "$sonar_token" && test "$sonar_token" != null
+          {
+            echo "SONAR_HOST_URL=$SONAR_HOST_URL"
+            echo "SONAR_PASSWORD=$sonar_password"
+            echo "SONAR_TOKEN=$sonar_token"
+          } >> "$GITHUB_ENV"
+
+      - name: Run SAST, unit tests, Newman and ZAP
+        run: bash ci-test.sh 2>&1 | tee results/ci.log
+
+      - name: Summarize results and capture Newman terminal screenshot
+        run: |
+          node scripts/summarize-results.js | tee results/summary.log
+          xvfb-run -a -s '-screen 0 1920x1080x24' bash -c '
+            xterm -geometry 160x50+0+0 -fa "DejaVu Sans Mono" -fs 11 -title "Lab 6 | Newman API tests" \
+              -e bash -lc "cat results/newman.log; sleep 5" &
+            sleep 2
+            rm -f screenshots/01-newman-pass.png
+            scrot screenshots/01-newman-pass.png
+            wait
+          '
+
+      - name: Capture ZAP, SonarQube and comparison screenshots
+        env:
+          SONAR_HOST_URL: http://127.0.0.1:9000
+        run: node scripts/capture-screenshots.js
+
+      - name: Upload reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab6-results
+          path: |
+            results/
+            screenshots/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Publish actual run evidence to repository
+        if: always()
+        run: |
+          printf 'Run: %s\nCommit: %s\nJob: %s\n' \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            "$GITHUB_SHA" "$GITHUB_JOB" > results/RUN-INFO.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A results screenshots
+          if ! git diff --cached --quiet; then
+            git commit -m "Save Lab 6 test reports and screenshots #$GITHUB_RUN_NUMBER"
+            git push
+          fi
+
+      - name: Stop SonarQube
+        if: always()
+        run: docker rm -f lab6-sonarqube || true
