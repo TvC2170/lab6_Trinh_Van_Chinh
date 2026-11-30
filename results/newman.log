@@ -3,7 +3,7 @@ newman
 Student API Tests
 
 → GET All Students
-  GET http://127.0.0.1:3000/api/students [200 OK, 477B, 32ms]
+  GET http://127.0.0.1:3000/api/students [200 OK, 477B, 25ms]
   ✓  Status code is 200
   ✓  Response has success field
   ✓  Data is an array
@@ -11,40 +11,40 @@ Student API Tests
   ✓  Response time < 200ms
 
 → GET Student by ID
-  GET http://127.0.0.1:3000/api/students/SV001 [200 OK, 350B, 6ms]
+  GET http://127.0.0.1:3000/api/students/SV001 [200 OK, 350B, 5ms]
   ✓  Status code is 200
   ✓  Returns correct student
 
 → POST Create Student
-  POST http://127.0.0.1:3000/api/students [201 Created, 353B, 14ms]
+  POST http://127.0.0.1:3000/api/students [201 Created, 353B, 16ms]
   ✓  Status code is 201
   ✓  Returns created student
 
 → GET Student Not Found (404)
-  GET http://127.0.0.1:3000/api/students/SV999 [404 Not Found, 321B, 5ms]
+  GET http://127.0.0.1:3000/api/students/SV999 [404 Not Found, 321B, 2ms]
   ✓  Status code is 404
   ✓  Returns error response
 
 → POST Missing Fields (Validation)
-  POST http://127.0.0.1:3000/api/students [400 Bad Request, 329B, 6ms]
+  POST http://127.0.0.1:3000/api/students [400 Bad Request, 329B, 4ms]
   ✓  Status code is 400
 
-┌─────────────────────────┬──────────────────┬──────────────────┐
-│                         │         executed │           failed │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│              iterations │                1 │                0 │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│                requests │                5 │                0 │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│            test-scripts │                5 │                0 │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│      prerequest-scripts │                0 │                0 │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│              assertions │               12 │                0 │
-├─────────────────────────┴──────────────────┴──────────────────┤
-│ total run duration: 218ms                                     │
-├───────────────────────────────────────────────────────────────┤
-│ total data received: 473B (approx)                            │
-├───────────────────────────────────────────────────────────────┤
-│ average response time: 12ms [min: 5ms, max: 32ms, s.d.: 10ms] │
-└───────────────────────────────────────────────────────────────┘
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │                5 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │                5 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                0 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │               12 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 177ms                                    │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 473B (approx)                           │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 10ms [min: 2ms, max: 25ms, s.d.: 8ms] │
+└──────────────────────────────────────────────────────────────┘

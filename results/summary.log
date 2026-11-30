@@ -1,0 +1,18 @@
+{
+  "apiRequests": 5,
+  "assertions": 12,
+  "assertionsFailed": 0,
+  "zapAlertInstances": 34,
+  "zapSeverity": {
+    "high": 4,
+    "medium": 10,
+    "low": 12,
+    "informational": 8
+  },
+  "sonarIssues": 0,
+  "sonarIssueTypes": {
+    "bugs": 0,
+    "vulnerabilities": 0,
+    "codeSmells": 0
+  }
+}
