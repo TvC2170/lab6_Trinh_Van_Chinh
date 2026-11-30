@@ -1,3 +1,3 @@
-Run: https://github.com/TvC2170/lab6_Trinh_Van_Chinh/actions/runs/46335612220
-Commit: 770553d1b40ba3cd60170240ab68349a60b5d61c
+Run: https://github.com/TvC2170/lab6_Trinh_Van_Chinh/actions/runs/46339258798
+Commit: 2ceb51b4d20d55357dd397a56cd66bef2acbfebb
 Job: lab6
