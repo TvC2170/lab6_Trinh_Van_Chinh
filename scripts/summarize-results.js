@@ -7,6 +7,9 @@ const resultsDir = path.resolve('results');
 const readJson = (name) => JSON.parse(fs.readFileSync(path.join(resultsDir, name), 'utf8'));
 const newman = readJson('newman-report.json');
 const zap = readJson('zap-report.json');
+const previousSummary = fs.existsSync(path.join(resultsDir, 'summary.json'))
+  ? readJson('summary.json')
+  : {};
 const sites = Array.isArray(zap.site) ? zap.site : [];
 const alerts = sites.flatMap((site) => Array.isArray(site.alerts) ? site.alerts : []);
 const severity = { high: 0, medium: 0, low: 0, informational: 0 };
@@ -18,8 +21,8 @@ for (const alert of alerts) {
   else severity.informational += 1;
 }
 
-let sonarIssues = null;
-let sonarIssueTypes = { bugs: null, vulnerabilities: null, codeSmells: null };
+let sonarIssues = previousSummary.sonarIssues ?? null;
+let sonarIssueTypes = previousSummary.sonarIssueTypes ?? { bugs: null, vulnerabilities: null, codeSmells: null };
 if (process.env.SONAR_TOKEN && process.env.SONAR_HOST_URL) {
   const auth = Buffer.from(`${process.env.SONAR_TOKEN}:`).toString('base64');
   const response = await fetch(`${process.env.SONAR_HOST_URL}/api/issues/search?componentKeys=devops-lab6&resolved=false&ps=500`, {
@@ -39,7 +42,7 @@ if (process.env.SONAR_TOKEN && process.env.SONAR_HOST_URL) {
 const summary = {
   apiRequests: newman.run.stats.requests.total,
   assertions: newman.run.stats.assertions.total,
-  assertionsPassed: newman.run.stats.assertions.passed,
+  assertionsPassed: newman.run.stats.assertions.total - newman.run.stats.assertions.failed,
   assertionsFailed: newman.run.stats.assertions.failed,
   zapAlertInstances: alerts.length,
   zapSeverity: severity,
