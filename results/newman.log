@@ -1,0 +1,52 @@
+(node:18236) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Student API Tests
+
+→ GET All Students
+  GET http://127.0.0.1:3000/api/students [200 OK, 477B, 126ms]
+  √  Status code is 200
+  √  Response has success field
+  √  Data is an array
+  √  Has at least 3 students
+  √  Response time < 200ms
+
+→ GET Student by ID
+  GET http://127.0.0.1:3000/api/students/SV001 [200 OK, 350B, 15ms]
+  √  Status code is 200
+  √  Returns correct student
+
+→ POST Create Student
+  POST http://127.0.0.1:3000/api/students [201 Created, 353B, 49ms]
+  √  Status code is 201
+  √  Returns created student
+
+→ GET Student Not Found (404)
+  GET http://127.0.0.1:3000/api/students/SV999 [404 Not Found, 321B, 7ms]
+  √  Status code is 404
+  √  Returns error response
+
+→ POST Missing Fields (Validation)
+  POST http://127.0.0.1:3000/api/students [400 Bad Request, 329B, 11ms]
+  √  Status code is 400
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                 5 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                 5 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                12 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 708ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 473B (approx)                             │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 41ms [min: 7ms, max: 126ms, s.d.: 44ms] │
+└────────────────────────────────────────────────────────────────┘

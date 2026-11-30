@@ -1,0 +1,17 @@
+
+> lab6-devops-testing@1.0.0 test
+> node --test
+
+▶ Student API basic behavior
+  ✔ lists the three sample students (173.537ms)
+  ✔ returns the requested student (27.2649ms)
+  ✔ returns a 404 for a missing student (17.6121ms)
+✔ Student API basic behavior (288.792ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1513.231

@@ -1,0 +1,7 @@
+Validation run: local Windows workspace
+Node.js: v24.12.0
+Unit tests: 4 passed, 0 failed
+Newman: 5 requests passed, 12 assertions passed, 0 failed
+ZAP: not run locally (Docker unavailable)
+SonarQube: not run locally (Docker unavailable)
+GitHub Actions: workflow is ready but has not been triggered because GitHub rejected push with HTTP 403 for authenticated account Saori-Hara-create.
