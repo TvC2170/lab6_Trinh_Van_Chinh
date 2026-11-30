@@ -15,6 +15,19 @@ let students = [
   { id: 'SV003', name: 'Le Van C', age: 19, grade: 'K21' },
 ];
 
+// Landing page gives the ZAP spider links to the sample API routes.
+app.get('/', (req, res) => {
+  res.type('html').send(`<!doctype html><html><head><title>Student API</title></head><body>
+    <h1>Student API — Lab 6</h1>
+    <ul>
+      <li><a href="/api/students">List students</a></li>
+      <li><a href="/api/students/SV001">Get student</a></li>
+      <li><a href="/api/search?q=student">Search students</a></li>
+      <li><a href="/api/debug">Debug endpoint (intentionally exposed for DAST)</a></li>
+    </ul>
+  </body></html>`);
+});
+
 app.get('/api/students', (req, res) => {
   res.json({ success: true, data: students, total: students.length });
 });

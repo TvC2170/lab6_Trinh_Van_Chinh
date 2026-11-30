@@ -3,6 +3,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
+async function main() {
 const resultsDir = path.resolve('results');
 const screenshotsDir = path.resolve('screenshots');
 fs.mkdirSync(screenshotsDir, { recursive: true });
@@ -37,3 +38,9 @@ try {
 } finally {
   await browser.close();
 }
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

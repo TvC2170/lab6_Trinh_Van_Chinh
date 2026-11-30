@@ -1,6 +1,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+async function main() {
+
 const resultsDir = path.resolve('results');
 const readJson = (name) => JSON.parse(fs.readFileSync(path.join(resultsDir, name), 'utf8'));
 const newman = readJson('newman-report.json');
@@ -71,3 +73,9 @@ const markdown = [
 ].join('\n');
 fs.writeFileSync(path.join(resultsDir, 'comparison.md'), markdown);
 process.stdout.write(`${JSON.stringify(summary, null, 2)}\n`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

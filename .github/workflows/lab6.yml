@@ -62,10 +62,13 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Run SAST, unit tests, Newman and ZAP
-        run: bash ci-test.sh 2>&1 | tee results/ci.log
+        run: |
+          set -o pipefail
+          bash ci-test.sh 2>&1 | tee results/ci.log
 
       - name: Summarize results and capture Newman terminal screenshot
         run: |
+          set -o pipefail
           node scripts/summarize-results.js | tee results/summary.log
           xvfb-run -a -s '-screen 0 1920x1080x24' bash -c '
             xterm -geometry 160x50+0+0 -fa "DejaVu Sans Mono" -fs 11 -title "Lab 6 | Newman API tests" \

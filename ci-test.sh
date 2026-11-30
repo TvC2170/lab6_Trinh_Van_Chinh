@@ -5,6 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
 mkdir -p results
 BASE_URL="${BASE_URL:-http://127.0.0.1:3000}"
+ZAP_TARGET_URL="${ZAP_TARGET_URL:-$BASE_URL}"
 SONAR_HOST_URL="${SONAR_HOST_URL:-http://127.0.0.1:9000}"
 
 echo '========================================='
@@ -55,11 +56,12 @@ npx --no-install newman run Student-API-Tests.json \
   --color off 2>&1 | tee results/newman.log
 
 echo '[4/4] DAST — OWASP ZAP full scan'
+chmod 0777 "$ROOT_DIR/results"
 set +e
 docker run --rm --network host \
   -v "$ROOT_DIR/results:/zap/wrk/:rw" \
   zaproxy/zap-stable \
-  zap-full-scan.py -t "$BASE_URL" -m 3 -T 8 \
+  zap-full-scan.py -t "$ZAP_TARGET_URL" -m 3 -T 8 \
   -r zap-report.html -J zap-report.json 2>&1 | tee results/zap-scan.log
 ZAP_STATUS=${PIPESTATUS[0]}
 set -e
